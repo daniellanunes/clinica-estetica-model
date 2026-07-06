@@ -1,8 +1,29 @@
 "use client";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Clock, Mail, MessageSquare } from "lucide-react";
+import { Phone, MapPin, Clock, Mail } from "lucide-react";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [procedure, setProcedure] = useState("Selecione uma opção");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Formatar texto para o WhatsApp
+    const formattedText = `Olá Aura Estética! Gostaria de solicitar um agendamento de avaliação:
+
+*Nome Completo:* ${name}
+*Procedimento de Interesse:* ${procedure}
+*Mensagem:* ${message || "Não informada"}`;
+
+    const encodedText = encodeURIComponent(formattedText);
+    const whatsappUrl = `https://wa.me/5571983158563?text=${encodedText}`;
+    
+    window.open(whatsappUrl, "_blank");
+  };
+
   return (
     <section id="contato" className="py-24 bg-gradient-to-b from-brand-sand/30 to-brand-sand/80 relative">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -37,7 +58,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal">Fale Conosco / WhatsApp</h4>
-                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">+55 (11) 99999-9999</p>
+                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">+55 (71) 98315-8563</p>
                 </div>
               </div>
 
@@ -70,7 +91,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal">E-mail Corporativo</h4>
-                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">contato@Suaestetica.com.br</p>
+                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">contato@auraestetica.com.br</p>
                 </div>
               </div>
             </div>
@@ -90,33 +111,28 @@ export default function Contact() {
                 <p className="text-xs text-brand-charcoal-light/80 font-light">Informe seus dados abaixo e entraremos em contato rapidamente.</p>
               </div>
 
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid md:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[10px] font-semibold tracking-widest text-brand-charcoal-light uppercase mb-2">Nome Completo</label>
-                    <input 
-                      type="text" 
-                      className="w-full bg-brand-cream/40 border border-brand-gold/20 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-brand-gold focus:bg-white transition-all duration-300 font-light text-brand-charcoal" 
-                      placeholder="Ex: Ana Silva" 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-semibold tracking-widest text-brand-charcoal-light uppercase mb-2">WhatsApp</label>
-                    <input 
-                      type="tel" 
-                      className="w-full bg-brand-cream/40 border border-brand-gold/20 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-brand-gold focus:bg-white transition-all duration-300 font-light text-brand-charcoal" 
-                      placeholder="Ex: (11) 99999-9999" 
-                    />
-                  </div>
+              <form className="space-y-5" onSubmit={handleSubmit}>
+                <div>
+                  <label className="block text-[10px] font-semibold tracking-widest text-brand-charcoal-light uppercase mb-2">Nome Completo</label>
+                  <input 
+                    type="text" 
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-brand-cream/40 border border-brand-gold/20 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-brand-gold focus:bg-white transition-all duration-300 font-light text-brand-charcoal" 
+                    placeholder="Ex: Ana Silva" 
+                  />
                 </div>
 
                 <div>
                   <label className="block text-[10px] font-semibold tracking-widest text-brand-charcoal-light uppercase mb-2">Procedimento de Interesse</label>
                   <select 
+                    value={procedure}
+                    onChange={(e) => setProcedure(e.target.value)}
                     className="w-full bg-brand-cream/40 border border-brand-gold/20 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-brand-gold focus:bg-white transition-all duration-300 font-light text-brand-charcoal-light appearance-none"
                     style={{ backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A78B60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>")`, backgroundPosition: 'right 1.25rem center', backgroundSize: '1.2rem', backgroundRepeat: 'no-repeat' }}
                   >
-                    <option>Selecione uma opção</option>
+                    <option disabled value="Selecione uma opção">Selecione uma opção</option>
                     <option>Harmonização Facial</option>
                     <option>Bioestimuladores de Colágeno</option>
                     <option>Toxina Botulínica (Botox)</option>
@@ -130,6 +146,8 @@ export default function Contact() {
                   <label className="block text-[10px] font-semibold tracking-widest text-brand-charcoal-light uppercase mb-2">Mensagem Adicional (Opcional)</label>
                   <textarea 
                     rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     className="w-full bg-brand-cream/40 border border-brand-gold/20 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-brand-gold focus:bg-white transition-all duration-300 font-light text-brand-charcoal" 
                     placeholder="Conte-nos brevemente o que deseja alcançar..." 
                   />
