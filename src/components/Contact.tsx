@@ -19,7 +19,7 @@ export default function Contact() {
 *Mensagem:* ${message || "Não informada"}`;
 
     const encodedText = encodeURIComponent(formattedText);
-    const whatsappUrl = `https://wa.me/5571983158563?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/5571900000000?text=${encodedText}`;
     
     window.open(whatsappUrl, "_blank");
   };
@@ -58,7 +58,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal">Fale Conosco / WhatsApp</h4>
-                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">+55 (71) 98315-8563</p>
+                  <p className="text-sm text-brand-charcoal-light font-light mt-0.5">+55 (71) 90000-0000</p>
                 </div>
               </div>
 
